@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Character Archive</title>
+</head>
+<body>
+    <h1>Character Archive</h1>
+
+    <div class="character-grid">
+        {% for character in characters %}
+          <div class="character-card">
+            <img src="{{ character.portrait.url }}" alt="{{ character.name }}">
+            <h3>{{ character.name }}</h3>
+            <p>{{ character.element }} | ★{{ character.rarity }}</p>
+          </div>
+        {% endfor %}
+      </div>
+      
+</body>
+</html>

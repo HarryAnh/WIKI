@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{{ character.name }} - Genshin Impact HoYoWiki</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to bottom, #2d2d40, #444);
+      color: white;
+      padding: 20px;
+    }
+
+    a {
+      color: #f3c75b;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background-color: #2c2c3f;
+      padding: 30px;
+      border-radius: 15px;
+    }
+
+    h1 {
+      color: #f3c75b;
+      margin-top: 0;
+    }
+
+    .character-image {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .character-image img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+    }
+
+    .info p {
+      margin: 8px 0;
+    }
+
+    .info strong {
+      color: #e8d48b;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    h3 {
+      margin-top: 30px;
+      color: #e8d48b;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 20px;
+      color: #f3c75b;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>{{ character.name }}</h1>
+    
+    {% if character.tcg_card_image %}
+    <div class="character-image">
+      <img src="{{ character.tcg_card_image.url }}" alt="{{ character.name }}">
+    </div>
+    {% endif %}
+
+    <div class="info">
+      <p><strong>Title:</strong> {{ character.title }}</p>
+      <p><strong>Affiliation:</strong> {{ character.affiliation }}</p>
+      <p><strong>Birthday:</strong> {{ character.birthday }}</p>
+      <p><strong>Gnosis:</strong> {{ character.gnosis }}</p>
+      <p><strong>Constellation:</strong> {{ character.constellation }}</p>
+      <p><strong>Special Dish:</strong> {{ character.special_dish }}</p>
+    </div>
+
+    <h3>Voice Actors</h3>
+    <ul>
+      <li><strong>Chinese VA:</strong> {{ character.chinese_va }}</li>
+      <li><strong>Japanese VA:</strong> {{ character.japanese_va }}</li>
+      <li><strong>English VA:</strong> {{ character.english_va }}</li>
+      <li><strong>Korean VA:</strong> {{ character.korean_va }}</li>
+    </ul>
+
+    <a class="back-link" href="{% url 'character_archive' %}">← Back to Archive</a>
+  </div>
+</body>
+</html>
+
+
+<!-- pokedex/templates/pokedex/pokemon_list.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách Pokemon</title>
+    <style>
+        img { max-height: 100px; }
+        .pokemon { border: 1px solid #ccc; padding: 10px; margin: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Danh sách Pokemon</h1>
+    {% for p in pokemons %}
+        <div class="pokemon">
+            <h2>{{ p.name }}</h2>
+            <img src="{{ p.avatar.url }}" alt="{{ p.name }} Avatar">
+            <img src="{{ p.image.url }}" alt="{{ p.name }} Image">
+            <p>{{ p.description }}</p>
+            <p><strong>Hệ:</strong>
+                {% for t in p.types.all %}
+                    {{ t.name }}{% if not forloop.last %}, {% endif %}
+                {% endfor %}
+            </p>
+        </div>
+    {% empty %}
+        <p>Không có Pokemon nào.</p>
+    {% endfor %}
+</body>
+</html>

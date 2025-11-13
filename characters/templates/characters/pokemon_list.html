@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Character Archive</title>
+  <style>
+    body {
+      margin: 0;
+      background: #1e2630;
+      font-family: Arial, sans-serif;
+      color: #fff;
+    }
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 40px 20px;
+    }
+    h1 {
+      font-size: 32px;
+      margin-bottom: 10px;
+      color: #ffe599;
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .filter-group a img, .stars span {
+      width: 28px;
+      height: 28px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .filter-group a img:hover, .stars span:hover {
+      transform: scale(1.1);
+    }
+    .dropdown {
+      background-color: #2a2f3a;
+      border: none;
+      padding: 10px;
+      color: white;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    .characters {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background-color: #2a2f3a;
+      border-radius: 10px;
+      padding: 15px;
+      text-align: center;
+      transition: transform 0.2s;
+      position: relative;
+    }
+    .card:hover {
+      transform: scale(1.05);
+    }
+    .card a {
+      text-decoration: none;
+      color: inherit;
+    }
+    .card img.character-img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: 3px solid #666;
+    }
+    .card .element-icon {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      width: 24px;
+    }
+    .card-name {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div><small>Home / Character Archive</small></div>
+    <h1>Character Archive</h1>
+
+    <div class="filters">
+      <div class="filter-group">
+        <strong>Elemental Type:</strong>  
+        <!-- {% for e in elements %}
+            <a href="#"><img src="{{ e.image_element.url }}" alt="{{ e.name }}"></a>
+        {% endfor %} -->
+    </div>
+    
+      <div class="filter-group">
+        <strong>Weapons:</strong>
+        <a href="#"><img src="https://static.wikia.nocookie.net/gensin-impact/images/f/fc/Weapon_Sword.png" alt="Sword"></a>
+        <a href="#"><img src="https://static.wikia.nocookie.net/gensin-impact/images/2/2b/Weapon_Claymore.png" alt="Claymore"></a>
+        <a href="#"><img src="https://static.wikia.nocookie.net/gensin-impact/images/1/1d/Weapon_Polearm.png" alt="Polearm"></a>
+        <a href="#"><img src="https://static.wikia.nocookie.net/gensin-impact/images/4/4e/Weapon_Bow.png" alt="Bow"></a>
+        <a href="#"><img src="https://static.wikia.nocookie.net/gensin-impact/images/3/3e/Weapon_Catalyst.png" alt="Catalyst"></a>
+      </div>
+    </div>
+
+    <div class="characters">
+        {% for p in pokemons %}
+      <div class="card">
+        <a href="{% url 'PetLists_detail' p.id %}">
+          <!-- {% if char.vision %}
+        <img class="element-icon" src="{{ char.vision.image_element.url }}" alt="{{ char.vision.name }}">
+          {% endif %} -->
+          <img class="character-img" src="{{ char.image.url }}" alt="Ifa">
+          <div class="card-name">{{ p.name }}</div>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</body>
+</html>

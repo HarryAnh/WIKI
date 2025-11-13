@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Character Stats</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background: #f5f5f5;
+    }
+    .stat-table {
+      width: 600px;
+      border-collapse: collapse;
+      margin: auto;
+      background: white;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .stat-table th, .stat-table td {
+      padding: 10px;
+      border: 1px solid #ddd;
+      text-align: left;
+    }
+    .level-slider {
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <h2 style="text-align:center;">Character Attributes</h2>
+  
+  <table class="stat-table">
+    <tr>
+      <th>Level</th>
+      <td colspan="2">
+        <input type="range" id="level" class="level-slider" min="1" max="90" value="1" oninput="updateStats()">
+        <span id="levelValue">1</span>
+      </td>
+    </tr>
+    <tr><th>HP</th><td colspan="2" id="hp">1000</td></tr>
+    <tr><th>ATK</th><td colspan="2" id="atk">50</td></tr>
+    <tr><th>DEF</th><td colspan="2" id="def">30</td></tr>
+    <tr><th>CRIT Rate</th><td colspan="2" id="crit">5%</td></tr>
+    <tr><th>CRIT DMG</th><td colspan="2" id="crd">50%</td></tr>
+    <tr><th>DAMAGE BONUS</th><td colspan="2" id="bonus">0%</td></tr>
+    <tr><th>AGILITY</th><td colspan="2" id="agility">10</td></tr>
+    <tr><th>INTELLIGENCE</th><td colspan="2" id="intelligence">15</td></tr>
+    <tr><th>STRENGTH</th><td colspan="2" id="strength">20</td></tr>
+  </table>
+
+  <script>
+    function updateStats() {
+      const level = parseInt(document.getElementById('level').value);
+      document.getElementById('levelValue').textContent = level;
+
+      // Example formulas (can be adjusted per character)
+      document.getElementById('hp').textContent = 1000 + level * 80;
+      document.getElementById('atk').textContent = 50 + level * 2.5;
+      document.getElementById('def').textContent = 30 + level * 1.8;
+      document.getElementById('crit').textContent = (5 + level * 0.05).toFixed(2) + "%";
+      document.getElementById('crd').textContent = (50 + level * 0.2).toFixed(2) + "%";
+      document.getElementById('bonus').textContent = (level * 0.1).toFixed(1) + "%";
+      document.getElementById('agility').textContent = 10 + level * 0.2;
+      document.getElementById('intelligence').textContent = 15 + level * 0.3;
+      document.getElementById('strength').textContent = 20 + level * 0.4;
+    }
+
+    // Initial call
+    updateStats();
+  </script>
+</body>
+</html>

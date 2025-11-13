@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Genshin Impact HoYoWiki</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to bottom, #2d2d40, #444);
+      color: white;
+    }
+
+    header {
+      background-color: #1e1e2f;
+      display: flex;
+      align-items: center;
+      padding: 10px 20px;
+    }
+
+    header img {
+      height: 40px;
+      margin-right: 10px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .hero h1 {
+      font-size: 2.5em;
+      color: #f3c75b;
+    }
+
+    .hero p {
+      font-size: 1.2em;
+      font-style: italic;
+    }
+
+    .row-section {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin: 20px;
+    }
+
+    .carousel-container {
+      flex: 2;
+      height: 500px;
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      min-width: 300px;
+    }
+
+    .carousel {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+      width: 100%;
+      height: 100%;
+    }
+
+    .carousel img {
+      flex: 0 0 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0, 0, 0, 0.5);
+      border: none;
+      color: white;
+      font-size: 2rem;
+      padding: 5px 10px;
+      cursor: pointer;
+      z-index: 10;
+      border-radius: 5px;
+    }
+
+    .carousel-btn.left {
+      left: 10px;
+    }
+
+    .carousel-btn.right {
+      right: 10px;
+    }
+
+    .about {
+      flex: 1;
+      min-width: 250px;
+      background-color: #2c2c3f;
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    .about h3 {
+      margin-top: 0;
+    }
+
+    .stats {
+      list-style: none;
+      padding: 0;
+    }
+
+    .stats li {
+      margin: 10px 0;
+    }
+
+    .apply-button {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 20px;
+      background-color: #e8d48b;
+      color: black;
+      text-decoration: none;
+      border-radius: 20px;
+      font-weight: bold;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .entry {
+      background-color: #393950;
+      padding: 15px;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .entry-title {
+      font-weight: bold;
+    }
+
+    .entry-count {
+      font-size: 0.9em;
+      color: #ccc;
+    }
+
+    .grid a.entry {
+      color: white;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    .grid a.entry:hover {
+      background-color: #505073;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/1/1f/HoYoWiki_Logo.png" alt="HoYoWiki Logo" />
+    <h2>Genshin Impact</h2>
+  </header>
+
+  <section class="hero">
+    <h1>Welcome to Genshin Impact HoYoWiki!</h1>
+    <p>Ad astra abyssosque!</p>
+  </section>
+
+  <div class="row-section">
+    <section class="carousel-container">
+      <div class="carousel" id="carousel">
+        <img src="https://webstatic.hoyoverse.com/upload/op-public/2022/07/13/ecb2849074b3828dcb8cd37e4c3953aa_8257972325458262170.jpeg" alt="Slide 1" />
+        <img src="https://webstatic.hoyoverse.com/upload/op-public/2022/05/31/6efeb9f8f55a462898093f46109e0a6e_4395372877084857087.jpeg" alt="Slide 2" />
+        <img src="https://fastcdn.hoyoverse.com/content-v2/plat/127049/f6dfee9a74478eccbe59c547277241df_8517506362039778764.jpeg?x-oss-process=image/resize,w_800/quality,q_80" alt="Slide 3" />
+        <img src="https://webstatic.hoyoverse.com/upload/op-public/2022/02/09/ed2254c48c92ded2ef674f31ac03d03e_9176822738394471441.jpeg?x-oss-process=image/resize,w_750/quality,q_80" alt="Slide 4" />
+      </div>
+      <button class="carousel-btn left" onclick="moveSlide(-1)">‹</button>
+      <button class="carousel-btn right" onclick="moveSlide(1)">›</button>
+    </section>
+
+    <section class="about">
+      <h3>About HoYoWiki</h3>
+      <ul class="stats">
+        <li>Entries: 7658</li>
+        <li>Edits: 19334</li>
+        <li>Editors: 97</li>
+      </ul>
+      <a href="#" class="apply-button">Apply to be an Editor</a>
+    </section>
+  </div>
+
+  <section class="grid">
+    <a href="{% url 'character_archive' %}" class="entry">
+      <div class="entry-title">Character Archive</div>
+      <div class="entry-count">105 Entries</div>
+    </a>
+    <a href="{% url 'pet_list' %}" class="entry">
+      <div class="entry-title">Weapons</div>
+      <div class="entry-count">207 Entries</div>
+    </a>
+    <a href="artifacts.html" class="entry">
+      <div class="entry-title">Artifacts</div>
+      <div class="entry-count">55 Entries</div>
+    </a>
+    <a href="world-quests.html" class="entry">
+      <div class="entry-title">World Quests</div>
+      <div class="entry-count">407 Entries</div>
+    </a>
+    <a href="tcg.html" class="entry">
+      <div class="entry-title">Genius Invocation TCG</div>
+      <div class="entry-count">110 Entries</div>
+    </a>
+    <a href="definitions.html" class="entry">
+      <div class="entry-title">Definitions</div>
+      <div class="entry-count">37 Entries</div>
+    </a>
+    <a href="affiliations.html" class="entry">
+      <div class="entry-title">Affiliations</div>
+      <div class="entry-count">36 Entries</div>
+    </a>
+    <a href="npc-archive.html" class="entry">
+      <div class="entry-title">NPC Archive</div>
+      <div class="entry-count">581 Entries</div>
+    </a>
+    <a href="enemies.html" class="entry">
+      <div class="entry-title">Enemies and Monsters</div>
+      <div class="entry-count">317 Entries</div>
+    </a>
+    <a href="enhancement.html" class="entry">
+      <div class="entry-title">Enhancement Material</div>
+      <div class="entry-count">--</div>
+    </a>
+    <a href="tutorial.html" class="entry">
+      <div class="entry-title">Tutorial</div>
+      <div class="entry-count">388 Entries</div>
+    </a>
+  </section>
+
+  <script>
+    let index = 0;
+    const carousel = document.getElementById("carousel");
+    const slides = carousel.children.length;
+
+    function moveSlide(step) {
+      index = (index + step + slides) % slides;
+      carousel.style.transform = `translateX(-${index * 100}%)`;
+    }
+
+    // Tự động chuyển slide mỗi 5 giây
+    setInterval(() => {
+      moveSlide(1);
+    }, 5000);
+  </script>
+</body>
+</html>

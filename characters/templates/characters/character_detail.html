@@ -1,0 +1,436 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ character.name }} - Genshin Impact</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+  <style>
+    body {
+      margin: 0;
+      padding: 30px;
+      background-color: #0e1e25;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #e0f7fa;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    header img {
+      border-radius: 12px;
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    }
+
+    .title {
+      font-size: 32px;
+      font-weight: bold;
+    }
+
+    .card {
+      background-color: #15242e;
+      border: 1px solid #2ea9a9;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      transition: transform 0.2s ease-in-out;
+    }
+
+    .card:hover {
+      transform: scale(1.01);
+    }
+
+    .card h2, .card h3 {
+      border-bottom: 1px solid #2ea9a9;
+      padding-bottom: 10px;
+    }
+
+    .stats-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .stats-table th, .stats-table td {
+      padding: 10px;
+      text-align: left;
+    }
+
+    .stats-table th {
+      color: #88ffff;
+      font-weight: 600;
+    }
+
+    .stats-table tr:nth-child(even) {
+      background-color: rgba(46, 169, 169, 0.05);
+    }
+
+    .talent-buttons {
+      display: flex;
+      gap: 15px;
+      justify-content: flex-start;
+      margin: 20px 0;
+      flex-wrap: wrap;
+    }
+
+    .talent-button {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background-color: #1c2b33;
+      border: 2px solid #2ea9a9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .talent-button img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      transition: 0.3s ease;
+    }
+
+    .talent-button:hover img {
+      filter: brightness(1.2);
+      transform: scale(1.1);
+    }
+
+    .talent-button.active {
+      background-color: #2ea9a9;
+    }
+
+    .talent-content {
+      display: none;
+      background-color: #122024;
+      border: 1px solid #2ea9a9;
+      border-radius: 10px;
+      padding: 15px;
+      margin-top: 15px;
+    }
+
+    .talent-content.active {
+      display: block;
+    }
+
+    .talent-img {
+      width: 100%;
+      max-width: 300px;
+      border-radius: 10px;
+      margin-top: 20px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.3);
+    }
+
+    .constellation {
+      background-color: #19313a;
+      padding: 15px;
+      margin-top: 10px;
+      border-left: 4px solid #4dd0e1;
+      border-radius: 6px;
+    }
+
+    .skin-slider {
+      display: flex;
+      overflow-x: auto;
+      gap: 10px;
+      padding: 10px 0;
+      margin-bottom: 10px;
+      scrollbar-width: thin;
+      scrollbar-color: #2ea9a9 #0e1e25;
+    }
+
+    .skin-slider::-webkit-scrollbar {
+      height: 8px;
+    }
+
+    .skin-slider::-webkit-scrollbar-track {
+      background: #0e1e25;
+    }
+
+    .skin-slider::-webkit-scrollbar-thumb {
+      background-color: #2ea9a9;
+      border-radius: 10px;
+    }
+
+    .skin-slider img {
+      height: 120px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+      transition: transform 0.3s;
+    }
+
+    .skin-slider img:hover {
+      transform: scale(1.05);
+      cursor: pointer;
+    }
+    .skin-slider-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.skin-slider-display {
+  width: 300px;
+  height: 200px;
+  position: relative;
+  overflow: hidden;
+}
+
+.skin-slide {
+  display: none;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition: opacity 0.5s ease-in-out;
+}
+
+.skin-slide.active {
+  display: block;
+  opacity: 1;
+  z-index: 1;
+}
+
+.slider-btn {
+  background-color: rgba(46, 169, 169, 0.3);
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 50%;
+  transition: background-color 0.3s;
+  z-index: 2;
+}
+
+.slider-btn:hover {
+  background-color: rgba(46, 169, 169, 0.7);
+}
+
+.slider-btn.left {
+  margin-right: 10px;
+}
+
+.slider-btn.right {
+  margin-left: 10px;
+}
+.skin-slider-display {
+  width: 100%;            /* Chiếm toàn bộ chiều ngang */
+  height: 700px;          /* Tăng chiều cao ảnh */
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.skin-slide {
+  display: none;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;       /* Căn chỉnh ảnh cho đẹp */
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition: opacity 0.5s ease-in-out;
+  opacity: 0;
+}
+
+.skin-slide.active {
+  display: block;
+  opacity: 1;
+  z-index: 1;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <img src="{{ character.image.url }}" alt="{{ character.name }}">
+      <div class="title">
+        {{ character.name }}
+        {% if character.get_rarity_display == '5-star' %}
+          <div style="margin-top: 5px;">⭐⭐⭐⭐⭐</div>
+        {% endif %}
+      </div>
+    </header>
+
+    {% with character.charskins.all|dictsort:"image_skin" as skins_with_image %}
+    {% if skins_with_image|length > 0 and skins_with_image.0.image_skin %}
+      <div class="card">
+        <h2>Skins</h2>
+        <div class="skin-slider-wrapper">
+          <button class="slider-btn left" onclick="changeSkin(-1)">&#10094;</button>
+          <div class="skin-slider-display">
+            {% for skin in skins_with_image %}
+              {% if skin.image_skin %}
+                <img class="skin-slide {% if forloop.first %}active{% endif %}" src="{{ skin.image_skin.url }}" alt="Skin của {{ character.name }}">
+              {% endif %}
+            {% endfor %}
+          </div>
+          <button class="slider-btn right" onclick="changeSkin(1)">&#10095;</button>
+        </div>
+      </div>
+    {% endif %}
+  {% endwith %}
+  
+
+    <div class="card">
+      <h2>About</h2>
+      <p>{{ character.about }}</p>
+    </div>
+
+    <div class="card">
+      <h2>Attributes</h2>
+      <table class="stats-table">
+        <tr><th>Element</th><td>{{ character.vision }}</td></tr>
+        <tr><th>Weapon</th><td>{{ character.weapon_type }}</td></tr>
+        <tr><th>Rarity</th><td>{{ character.get_rarity_display }}</td></tr>
+      </table>
+    </div>
+
+  
+    <!-- <div class="card">
+      <h2>Stats Scaling</h2>
+      <table class="stats-table">
+        <tr><th>Chỉ Số</th><td>Thông Tin</td></tr>
+        <tr><th>HP</th><td>{{ character.hp }} + ({{ character.strength }}/cấp)</td></tr>
+        <tr><th>ATK</th><td>50</td></tr>
+        <tr><th>DEF</th><td>30</td></tr>
+        <tr><th>CRIT Rate</th><td>5%</td></tr>
+        <tr><th>CRIT DMG</th><td>50%</td></tr>
+        <tr><th>DAMAGE BONUS</th><td>0%</td></tr>
+        <tr><th>AGILITY</th><td>10</td></tr>
+        <tr><th>INTELLIGENCE</th><td>15</td></tr>
+        <tr><th>STRENGTH</th><td>20</td></tr>
+      </table>
+    </div> -->
+
+    <div class="card">
+      <h2>Talents / Kỹ năng</h2>
+      <div class="talent-buttons">
+        <div class="talent-button active" onclick="showTalent('normal', this)">
+          <img src="{% if skills.image_normal_attack %}{{ skills.image_normal_attack.url }}{% else %}https://img.tripi.vn/cdn-cgi/image/width=700,height=700/https://gcs.tripi.vn/public-tripi/tripi-feed/img/482901TVF/anh-mo-ta.png{% endif %}" alt="Normal">
+        </div>
+        <div class="talent-button" onclick="showTalent('skill', this)">
+          <img src="{% if skills.image_elemental_skill %}{{ skills.image_elemental_skill.url }}{% else %}https://via.placeholder.com/70{% endif %}" alt="Skill">
+
+        </div>
+        <div class="talent-button" onclick="showTalent('burst', this)">
+          <img src="{% if skills.image_elemental_burst %}{{ skills.image_elemental_burst.url }}{% else %}https://via.placeholder.com/70{% endif %}" alt="Burst">"
+        </div>
+        <div class="talent-button" onclick="showTalent('passive1', this)">
+          <img src="{% if skills.image_passive_skill_1 %}{{ skills.image_passive_skill_1.url }}{% else %}https://via.placeholder.com/70{% endif %}" alt="Passive 1">
+        </div>
+        <div class="talent-button" onclick="showTalent('passive2', this)">
+          <img src="{% if skills.image_passive_skill_2 %}{{ skills.image_passive_skill_2.url }}{% else %}https://via.placeholder.com/70{% endif %}" alt="Passive 2">
+        </div>
+      </div>
+
+      <div id="normal" class="talent-content active">
+        <h3>Normal Attack {{ skills.name_normal_attack  }}</h3>
+        <p><strong>Loại:</strong> {{ skills.normal_attack }}</p>
+        <p><strong>Mô tả:</strong> {{ skills.description_normal_attack }}</p>
+        <p><strong>Nguyên tố:</strong> {{ skills.normal_element }}</p>
+        <p><strong>Thời gian hồi:</strong> {{ skills.normal_cooldown }}</p>
+        <img class="talent-img" src="{% if skills.image_normal_attack %}{{ skills.image_normal_attack.url }}{% else %}https://via.placeholder.com/300{% endif %}" alt="Normal Attack">
+      </div>
+      
+      <div id="skill" class="talent-content">
+        <h3>Elemental Skill  {{ skills.name_elemental_skill }}</h3>
+        <p><strong>Mô tả:</strong> {{ skills.description_elemental_skill  }}</p>
+        <p><strong>Thời gian hồi:</strong> {{ character_skill.skill_cooldown }}</p>
+        <p><strong>Hiệu ứng đặc biệt:</strong> {{ character_skill.skill_effect }}</p>
+        <img class="talent-img" src="{% if skills.image_elemental_skill %}{{ skills.image_elemental_skill.url }}{% else %}https://via.placeholder.com/300{% endif %}" alt="Elemental Skill">
+      </div>
+      
+      <div id="burst" class="talent-content">
+        <h3>Elemental Burst{{ skills.name_elemental_burst }}</h3></h3>
+        <p><strong>Mô tả:</strong> {{ skills.description_elemental_burst}}</p>
+        <p><strong>Tiêu hao năng lượng:</strong> {{ character_skill.burst_energy_cost }}</p>
+        <p><strong>Thời gian hồi:</strong> {{ character_skill.burst_cooldown }}</p>
+        <img class="talent-img" src="{% if skills.image_elemental_burst %}{{ skills.image_elemental_burst.url }}{% else %}https://via.placeholder.com/300{% endif %}" alt="Elemental Burst">
+      </div>
+      
+      <div id="passive1" class="talent-content">
+        <h3>Passive Talent 1{{ skills.name_passive_skill_1 }}</h3></h3>
+        <p><strong>Mô tả:</strong> {{ skills.description_passive_skill_1  }}</p>
+        <p><strong>Unlocked at:</strong> {{ character_skill.passive1_unlock_level }}</p>
+        <img class="talent-img" src="{% if skills.image_passive_skill_1 %}{{ skills.image_passive_skill_1.url }}{% else %}https://via.placeholder.com/300{% endif %}" alt="Passive 1">
+      </div>
+      
+      <div id="passive2" class="talent-content">
+        <h3>Passive Talent 2{{ skills.name_passive_skill_2  }}</h3></h3>
+        <p><strong>Mô tả:</strong> {{ skills.description_passive_skill_2  }}</p>
+        <p><strong>Unlocked at:</strong> {{ character_skill.passive2_unlock_level }}</p>
+        <img class="talent-img" src="{% if skills.image_passive_skill_2 %}{{ skills.image_passive_skill_2.url }}{% else %}https://via.placeholder.com/300{% endif %}" alt="Passive 2">
+      </div>
+      
+
+    <div class="card">
+      <h2>Constellations</h2>
+      <div class="constellation"><strong>1. Splitting Gales:</strong> Fires 2 additional arrows per Aimed Shot, each dealing 33% of the original arrow’s DMG.</div>
+      <div class="constellation"><strong>2. Breeze of Reminiscence:</strong> Skyward Sonnet reduces enemy Anemo RES and Physical RES by 12% for 10s.</div>
+      <div class="constellation"><strong>3. Ode to Thousand Winds:</strong> Increases the Level of Wind’s Grand Ode by 3.</div>
+      <div class="constellation"><strong>4. Hurricane of Freedom:</strong> Picking up an Elemental Orb grants 25% Anemo DMG Bonus for 10s.</div>
+      <div class="constellation"><strong>5. Concerto dal Cielo:</strong> Increases the Level of Skyward Sonnet by 3.</div>
+      <div class="constellation"><strong>6. Storm of Defiance:</strong> Enemies hit by Wind’s Grand Ode have their Anemo RES decreased by 20%.</div>
+    </div>
+  </div>
+
+  <script>
+    function showTalent(id, btn) {
+      document.querySelectorAll('.talent-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.talent-button').forEach(el => el.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+  </script>
+  <script>
+  let currentSkinIndex = 0;
+  const skins = document.querySelectorAll('.skin-slide');
+
+  function changeSkin(direction) {
+    skins[currentSkinIndex].classList.remove('active');
+    currentSkinIndex = (currentSkinIndex + direction + skins.length) % skins.length;
+    skins[currentSkinIndex].classList.add('active');
+  }
+
+  function autoSlide() {
+    changeSkin(1); // Chuyển sang ảnh tiếp theo
+  }
+
+  // Đảm bảo ảnh đầu tiên hiển thị đúng khi load trang
+  window.onload = function () {
+    if (skins.length > 0) {
+      skins[0].classList.add('active');
+    }
+    // Tự động chuyển ảnh sau mỗi 5 giây
+    setInterval(autoSlide, 5000);
+  };
+</script>
+
+  
+</body>
+</html>
